@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Fatima 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(270deg,#ff758c,#ff7eb3,#ff9a9e);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* stars */
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3}
+to{opacity:1}
+}
+
+/* header */
+
+header{
+padding:20px;
+font-size:30px;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+}
+
+/* hero */
+
+.hero{
+min-height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:70px;
+animation:glow 2s infinite alternate;
+}
+
+.hero h2{
+margin-top:10px;
+font-weight:300;
+}
+
+/* button */
+
+button{
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4b7d;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* glass card */
+
+.message{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:40px;
+max-width:700px;
+margin:40px auto;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+line-height:1.8;
+animation:fade 3s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:40px;
+height:50px;
+border-radius:50%;
+animation:float 10s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+font-size:20px;
+color:red;
+animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0)}
+100%{transform:translateY(100vh)}
+}
+
+/* cake */
+
+.cake{
+font-size:80px;
+margin-top:30px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cake:hover{
+transform:scale(1.2);
+}
+
+footer{
+background:#222;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🎉 Fatima's Birthday 🎂
+</header>
+
+<section class="hero">
+
+<h1>Happy Birthday Fatima 🎈</h1>
+
+<h2 id="typing"></h2>
+
+<button onclick="wish()">Send Wishes</button>
+
+<div class="cake" onclick="cake()">🎂</div>
+
+</section>
+
+<div class="message">
+
+<h2>💖 A Special Message</h2>
+
+<p>
+
+Happy Birthday to my amazing sister! 🎉🎂  
+You are not just my sister but also my best friend, my supporter, and someone who always understands me.  
+Thank you for always being there for me in every situation, for caring for me, and for making my life more beautiful with your presence.  
+I feel truly lucky and grateful to have a sister like you.
+
+<br><br>
+
+May your birthday be filled with happiness, love, and lots of special moments.  
+I pray that this new year of your life brings you success, good health, and endless joy.
+
+<br><br>
+
+<strong>Happy Birthday once again, Chipkali! 💖✨🎁</strong>
+
+</p>
+
+</div>
+
+<footer>
+Made with ❤️ for Fatima
+</footer>
+
+<!-- MUSIC -->
+
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/yLIY9WsCa_Q?autoplay=1&loop=1&playlist=yLIY9WsCa_Q"
+allow="autoplay">
+</iframe>
+
+<script>
+
+/* typing */
+
+const text="Wishing you happiness, success and endless joy!";
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,60);
+}
+}
+typing();
+
+/* wish */
+
+function wish(){
+alert("Happy Birthday Fatima 🎉🎂");
+}
+
+/* cake */
+
+function cake(){
+alert("Blow the candles and make a wish 🎂✨");
+}
+
+/* stars */
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+
+document.body.appendChild(s);
+
+}
+
+/* confetti */
+
+for(let i=0;i<60;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.backgroundColor=["red","yellow","blue","green","pink"][Math.floor(Math.random()*5)];
+c.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(c);
+
+}
+
+/* balloons */
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+b.className="balloon";
+
+b.style.left=Math.random()*100+"%";
+
+b.style.background=["red","blue","pink","yellow","purple"][Math.floor(Math.random()*5)];
+
+b.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(b);
+
+}
+
+/* hearts */
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),6000)
+
+},400)
+
+</script>
+
+</body>
+</html>
